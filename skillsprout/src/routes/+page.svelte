@@ -9,7 +9,7 @@
 	import LoginModal from '$lib/components/LoginModal.svelte';
 	import MilestoneNotification from '$lib/components/MilestoneNotification.svelte';
 	import type { TreeState } from '$lib/utils/growthCalculator';
-	import { Sprout, LogIn, User, LogOut, BookOpen, PenTool } from 'lucide-svelte';
+	import Icon from '$lib/components/icons/Icon.svelte';
 
 	let goals: Goal[] = [];
 	let sessions: Session[] = [];
@@ -137,12 +137,12 @@
 			<div class="text-center mb-6">
 				<div class="flex justify-center mb-4">
 					<div class="p-4 bg-green-100 rounded-full">
-						<Sprout class="w-12 h-12 text-green-600" />
+						<Icon name="sprout" size={48} class="text-green-600" />
 					</div>
 				</div>
 				<h1 class="text-5xl font-bold gradient-text mb-2">SkillSprout</h1>
 				<p class="text-gray-600 flex items-center justify-center gap-2">
-					<Sprout class="w-5 h-5" />
+					<Icon name="sprout" size={20} />
 					Grow your skills, one session at a time
 				</p>
 			</div>
@@ -164,11 +164,11 @@
 			</div>
 			<div class="flex items-center gap-4">
 				<div class="px-4 py-2 bg-white/80 backdrop-blur-sm rounded-lg shadow-md flex items-center gap-2">
-					<User class="w-4 h-4 text-gray-600" />
+					<Icon name="user" size={16} class="text-gray-600" />
 					<span class="text-sm text-gray-700 font-medium">{currentUser?.email}</span>
 				</div>
 				<button on:click={handleLogout} class="btn-danger flex items-center gap-2">
-					<LogOut class="w-4 h-4" />
+					<Icon name="log-out" size={16} />
 					Logout
 				</button>
 			</div>
@@ -180,7 +180,7 @@
 				on:click={() => (showPlantModal = true)}
 				class="btn-primary flex items-center gap-2 text-lg"
 			>
-				<Sprout class="w-5 h-5" />
+				<Icon name="sprout" size={20} />
 				<span>Plant New Skill</span>
 			</button>
 			<button
@@ -188,7 +188,7 @@
 				class="btn-secondary flex items-center gap-2 text-lg"
 				disabled={goals.length === 0}
 			>
-				<PenTool class="w-5 h-5" />
+				<Icon name="pen-tool" size={20} />
 				<span>Log Session</span>
 			</button>
 		</div>
@@ -209,7 +209,7 @@
 			<div class="text-center py-20 animate-fade-in">
 				<div class="flex justify-center mb-6">
 					<div class="p-6 bg-green-100 rounded-full animate-bounce-slow">
-						<Sprout class="w-16 h-16 text-green-600" />
+						<Icon name="sprout" size={64} class="text-green-600" />
 					</div>
 				</div>
 				<p class="text-gray-500 text-xl mb-2 font-medium">No skills planted yet</p>
@@ -218,7 +218,7 @@
 					on:click={() => (showPlantModal = true)}
 					class="btn-primary text-lg px-8 py-4 flex items-center gap-2 mx-auto"
 				>
-					<Sprout class="w-5 h-5" />
+					<Icon name="sprout" size={20} />
 					<span>Plant Your First Skill Seed</span>
 				</button>
 			</div>

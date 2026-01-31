@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { authStore } from '$lib/stores/auth';
 	import { createEventDispatcher } from 'svelte';
-	import { LogIn, UserPlus, Loader2, AlertCircle, Mail, Lock } from 'lucide-svelte';
+	import Icon from '$lib/components/icons/Icon.svelte';
 
 	const dispatch = createEventDispatcher();
 
@@ -56,7 +56,7 @@
 	>
 		<div>
 			<label for="email" class="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
-				<Mail class="w-4 h-4" />
+				<Icon name="mail" size={16} />
 				Email
 			</label>
 			<input
@@ -71,7 +71,7 @@
 
 		<div>
 			<label for="password" class="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2"
-				><Lock class="w-4 h-4" />
+				><Icon name="lock" size={16} />
 				Password <span class="text-gray-400 font-normal text-xs">(optional for demo)</span></label
 			>
 			<input
@@ -85,7 +85,7 @@
 
 		{#if error}
 			<div class="bg-red-50 border-2 border-red-200 text-red-700 px-4 py-3 rounded-xl animate-fade-in flex items-center gap-2">
-				<AlertCircle class="w-5 h-5 flex-shrink-0" />
+				<Icon name="alert-circle" size={20} class="flex-shrink-0" />
 				<p class="font-medium">{error}</p>
 			</div>
 		{/if}
@@ -97,17 +97,17 @@
 		>
 			{#if loading}
 				<span class="flex items-center justify-center gap-2">
-					<Loader2 class="w-5 h-5 animate-spin" />
+					<Icon name="loader-2" size={20} class="animate-spin" />
 					<span>Please wait...</span>
 				</span>
 			{:else if showRegister}
 				<span class="flex items-center justify-center gap-2">
-					<UserPlus class="w-5 h-5" />
+					<Icon name="user-plus" size={20} />
 					<span>Create Account</span>
 				</span>
 			{:else}
 				<span class="flex items-center justify-center gap-2">
-					<LogIn class="w-5 h-5" />
+					<Icon name="log-in" size={20} />
 					<span>Login</span>
 				</span>
 			{/if}

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { createEventDispatcher } from 'svelte';
-	import { Sprout, X, Target, Clock, AlertCircle } from 'lucide-svelte';
+	import Icon from '$lib/components/icons/Icon.svelte';
 
 	const dispatch = createEventDispatcher();
 
@@ -49,7 +49,7 @@
 		<div class="flex justify-between items-center mb-6">
 			<div class="flex items-center gap-3">
 				<div class="p-2 bg-green-100 rounded-lg">
-					<Sprout class="w-6 h-6 text-green-600" />
+					<Icon name="sprout" size={24} class="text-green-600" />
 				</div>
 				<h2 class="text-3xl font-bold gradient-text">Plant New Skill</h2>
 			</div>
@@ -58,14 +58,14 @@
 				class="text-gray-400 hover:text-gray-600 transition-colors hover:bg-gray-100 rounded-full w-10 h-10 flex items-center justify-center"
 				aria-label="Close"
 			>
-				<X class="w-6 h-6" />
+				<Icon name="x" size={24} />
 			</button>
 		</div>
 
 		<form on:submit|preventDefault={handleSubmit} class="space-y-5">
 			<div>
 				<label for="skillName" class="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2"
-					><Target class="w-4 h-4" />
+					><Icon name="target" size={16} />
 					Skill Name</label
 				>
 				<input
@@ -80,7 +80,7 @@
 
 			<div>
 				<label for="targetHours" class="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2"
-					><Clock class="w-4 h-4" />
+					><Icon name="clock" size={16} />
 					Target Hours</label
 				>
 				<input
@@ -96,7 +96,7 @@
 
 			{#if error}
 				<div class="bg-red-50 border-2 border-red-200 text-red-700 px-4 py-3 rounded-xl animate-fade-in flex items-center gap-2">
-					<AlertCircle class="w-5 h-5 flex-shrink-0" />
+					<Icon name="alert-circle" size={20} class="flex-shrink-0" />
 					<p class="font-medium">{error}</p>
 				</div>
 			{/if}
@@ -106,7 +106,7 @@
 					Cancel
 				</button>
 				<button type="submit" class="flex-1 btn-primary flex items-center justify-center gap-2">
-					<Sprout class="w-4 h-4" />
+					<Icon name="sprout" size={16} />
 					Plant Seed
 				</button>
 			</div>

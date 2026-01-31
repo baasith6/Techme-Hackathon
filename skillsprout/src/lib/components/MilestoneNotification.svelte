@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { createEventDispatcher } from 'svelte';
-	import { Award, X, TreePine } from 'lucide-svelte';
+	import Icon from '$lib/components/icons/Icon.svelte';
 
 	export let milestoneName: string;
 	export let autoDismiss: number = 5000;
@@ -28,7 +28,7 @@
 >
 	<div class="flex items-start gap-4">
 		<div class="p-2 bg-white/20 rounded-full animate-bounce-slow">
-			<Award class="w-8 h-8" />
+			<Icon name="award" size={32} />
 		</div>
 		<div class="flex-1">
 			<p class="font-bold text-lg mb-1">Milestone Unlocked!</p>
@@ -39,11 +39,11 @@
 			class="text-white/80 hover:text-white transition-colors hover:bg-white/20 rounded-full w-8 h-8 flex items-center justify-center"
 			aria-label="Dismiss"
 		>
-			<X class="w-5 h-5" />
+			<Icon name="x" size={20} />
 		</button>
 	</div>
 	<div class="mt-3 pt-3 border-t border-white/20 flex items-center gap-2">
-		<TreePine class="w-4 h-4" />
+		<Icon name="tree-pine" size={16} />
 		<p class="text-xs opacity-75">Keep going! Your tree is growing!</p>
 	</div>
 </div>
