@@ -8,6 +8,7 @@
 	import LogSessionModal from '$lib/components/LogSessionModal.svelte';
 	import LoginModal from '$lib/components/LoginModal.svelte';
 	import MilestoneNotification from '$lib/components/MilestoneNotification.svelte';
+	import EditMilestoneModal from '$lib/components/EditMilestoneModal.svelte';
 	import type { TreeState } from '$lib/utils/growthCalculator';
 	import Icon from '$lib/components/icons/Icon.svelte';
 
@@ -16,6 +17,8 @@
 	let showPlantModal = false;
 	let showLogModal = false;
 	let showLoginModal = false;
+	let showEditModal = false;
+	let editingGoal: Goal | null = null;
 	let milestoneNotification: { name: string } | null = null;
 	let previousTreeStates: Map<string, TreeState> = new Map();
 
@@ -67,13 +70,15 @@
 	}
 
 	function handleGoalCreated(event: CustomEvent) {
-		const { name, targetHours } = event.detail;
+		const { name, targetHours, milestones, useCustomMilestones } = event.detail;
 		if (!$authStore) return;
 
 		const newGoal = storage.saveGoal({
 			name,
 			targetHours,
-			userId: $authStore.id
+			userId: $authStore.id,
+			milestones: milestones || [],
+			useCustomMilestones: useCustomMilestones || false
 		});
 
 		goals = [...goals, newGoal];
@@ -125,6 +130,26 @@
 	function handleLoginSuccess() {
 		showLoginModal = false;
 		loadData();
+	}
+
+	function handleTreeUpdated() {
+		// Reload goals to get updated milestone data
+		loadGoals();
+		loadSessions();
+	}
+
+	function handleEditGoal(event: CustomEvent) {
+		editingGoal = event.detail.goal;
+		showEditModal = true;
+	}
+
+	function handleMilestonesSaved(event: CustomEvent) {
+		const { goalId, milestones } = event.detail;
+		storage.updateGoal(goalId, { milestones });
+		loadGoals();
+		loadSessions();
+		showEditModal = false;
+		editingGoal = null;
 	}
 </script>
 
@@ -183,14 +208,6 @@
 				<Icon name="sprout" size={20} />
 				<span>Plant New Skill</span>
 			</button>
-			<button
-				on:click={() => (showLogModal = true)}
-				class="btn-secondary flex items-center gap-2 text-lg"
-				disabled={goals.length === 0}
-			>
-				<Icon name="pen-tool" size={20} />
-				<span>Log Session</span>
-			</button>
 		</div>
 
 		<!-- Canvas: Skill Trees -->
@@ -200,7 +217,7 @@
 					{@const goalSessions = sessions.filter((s) => s.goalId === goal.id)}
 					{@const treeState = calculateTreeState(goal, goalSessions)}
 					<div class="animate-fade-in" style="animation-delay: {index * 0.1}s">
-						<SkillTree {goal} {treeState} />
+						<SkillTree {goal} {treeState} on:updated={handleTreeUpdated} on:edit={handleEditGoal} />
 					</div>
 				{/each}
 			</div>
@@ -242,6 +259,18 @@
 			<MilestoneNotification
 				milestoneName={milestoneNotification.name}
 				on:dismiss={() => (milestoneNotification = null)}
+			/>
+		{/if}
+
+		<!-- Edit Milestone Modal -->
+		{#if showEditModal && editingGoal}
+			<EditMilestoneModal
+				goal={editingGoal}
+				on:close={() => {
+					showEditModal = false;
+					editingGoal = null;
+				}}
+				on:saved={handleMilestonesSaved}
 			/>
 		{/if}
 	</main>

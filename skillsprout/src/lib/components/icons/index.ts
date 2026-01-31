@@ -21,5 +21,14 @@ export type IconName =
 	| 'clock'
 	| 'file-text'
 	| 'x'
-	| 'book-open';
+	| 'book-open'
+	| 'sparkles'
+	| 'list'
+	| 'save'
+	| 'edit'
+	| 'trash-2'
+	| 'plus'
+	| 'check-circle'
+	| 'chevron-up'
+	| 'chevron-down';
 
