@@ -46,7 +46,7 @@
 	<h2 class="text-3xl font-bold mb-2 text-center gradient-text">
 		{showRegister ? 'Create Account' : 'Welcome Back!'}
 	</h2>
-	<p class="text-center text-gray-600 mb-6">
+	<p class="text-center text-gray-600 dark:text-gray-400 mb-6">
 		{showRegister ? 'Start your learning journey' : 'Continue growing your skills'}
 	</p>
 
@@ -55,7 +55,7 @@
 		class="space-y-5"
 	>
 		<div>
-			<label for="email" class="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
+			<label for="email" class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2 flex items-center gap-2">
 				<Icon name="mail" size={16} />
 				Email
 			</label>
@@ -64,27 +64,27 @@
 				id="email"
 				bind:value={email}
 				required
-				class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+				class="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder-gray-400 dark:placeholder-gray-600"
 				placeholder="your@email.com"
 			/>
 		</div>
 
 		<div>
-			<label for="password" class="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2"
+			<label for="password" class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2 flex items-center gap-2"
 				><Icon name="lock" size={16} />
-				Password <span class="text-gray-400 font-normal text-xs">(optional for demo)</span></label
+				Password <span class="text-gray-400 dark:text-gray-500 font-normal text-xs">(optional for demo)</span></label
 			>
 			<input
 				type="password"
 				id="password"
 				bind:value={password}
-				class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+				class="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder-gray-400 dark:placeholder-gray-600"
 				placeholder="•••••••• (optional)"
 			/>
 		</div>
 
 		{#if error}
-			<div class="bg-red-50 border-2 border-red-200 text-red-700 px-4 py-3 rounded-xl animate-fade-in flex items-center gap-2">
+			<div class="bg-red-50 dark:bg-red-900/20 border-2 border-red-200 dark:border-red-800/30 text-red-700 dark:text-red-400 px-4 py-3 rounded-xl animate-fade-in flex items-center gap-2">
 				<Icon name="alert-circle" size={20} class="flex-shrink-0" />
 				<p class="font-medium">{error}</p>
 			</div>
@@ -121,7 +121,7 @@
 				showRegister = !showRegister;
 				error = '';
 			}}
-			class="text-sm text-blue-600 hover:text-blue-800 font-medium transition-colors"
+			class="text-sm text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-medium transition-colors"
 		>
 			{showRegister ? 'Already have an account? Login' : "Don't have an account? Register"}
 		</button>

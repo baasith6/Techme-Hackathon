@@ -47,21 +47,21 @@
 	on:keydown={(e) => e.key === 'Escape' && handleClose()}
 >
 	<div
-		class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full animate-scale-in border border-gray-100"
+		class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 max-w-md w-full animate-scale-in border border-gray-100 dark:border-gray-700 transition-colors"
 		on:click|stopPropagation
 		role="dialog"
 		aria-modal="true"
 	>
 		<div class="flex justify-between items-center mb-6">
 			<div class="flex items-center gap-3">
-				<div class="p-2 bg-blue-100 rounded-lg">
-					<Icon name="pen-tool" size={24} class="text-blue-600" />
+				<div class="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
+					<Icon name="pen-tool" size={24} class="text-blue-600 dark:text-blue-400" />
 				</div>
 				<h2 class="text-3xl font-bold gradient-text">Log Study Session</h2>
 			</div>
 			<button
 				on:click={handleClose}
-				class="text-gray-400 hover:text-gray-600 transition-colors hover:bg-gray-100 rounded-full w-10 h-10 flex items-center justify-center"
+				class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full w-10 h-10 flex items-center justify-center"
 				aria-label="Close"
 			>
 				<Icon name="x" size={24} />
@@ -70,7 +70,7 @@
 
 		<form on:submit|preventDefault={handleSubmit} class="space-y-5">
 			<div>
-				<label for="goal" class="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
+				<label for="goal" class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2 flex items-center gap-2">
 					<Icon name="target" size={16} />
 					Skill
 				</label>
@@ -78,7 +78,7 @@
 					id="goal"
 					bind:value={selectedGoalId}
 					required
-					class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all bg-white"
+					class="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100"
 				>
 					{#each goals as goal (goal.id)}
 						<option value={goal.id}>{goal.name}</option>
@@ -87,7 +87,7 @@
 			</div>
 
 			<div>
-				<label for="duration" class="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2"
+				<label for="duration" class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2 flex items-center gap-2"
 					><Icon name="clock" size={16} />
 					Duration (minutes)</label
 				>
@@ -97,29 +97,29 @@
 					bind:value={durationMinutes}
 					min="1"
 					required
-					class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+					class="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100"
 				/>
-				<p class="text-xs text-gray-500 mt-1">
+				<p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
 					That's {Math.round(durationMinutes / 60 * 10) / 10} hours
 				</p>
 			</div>
 
 			<div>
-				<label for="notes" class="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2"
+				<label for="notes" class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2 flex items-center gap-2"
 					><Icon name="file-text" size={16} />
-					Notes <span class="text-gray-400 font-normal">(optional)</span></label
+					Notes <span class="text-gray-400 dark:text-gray-500 font-normal">(optional)</span></label
 				>
 				<textarea
 					id="notes"
 					bind:value={notes}
 					rows="3"
-					class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all resize-none"
+					class="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all resize-none bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-600"
 					placeholder="What did you learn today?"
 				></textarea>
 			</div>
 
 			{#if error}
-				<div class="bg-red-50 border-2 border-red-200 text-red-700 px-4 py-3 rounded-xl animate-fade-in flex items-center gap-2">
+				<div class="bg-red-50 dark:bg-red-900/20 border-2 border-red-200 dark:border-red-800/30 text-red-700 dark:text-red-400 px-4 py-3 rounded-xl animate-fade-in flex items-center gap-2">
 					<Icon name="alert-circle" size={20} class="flex-shrink-0" />
 					<p class="font-medium">{error}</p>
 				</div>
