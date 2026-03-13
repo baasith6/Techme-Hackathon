@@ -170,21 +170,21 @@
 	on:keydown={(e) => e.key === 'Escape' && handleClose()}
 >
 	<div
-		class="bg-white rounded-2xl shadow-2xl p-8 max-w-2xl w-full animate-scale-in border border-gray-100 my-8 max-h-[90vh] overflow-y-auto"
+		class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 max-w-2xl w-full animate-scale-in border border-gray-100 dark:border-gray-700 my-8 max-h-[90vh] overflow-y-auto transition-colors"
 		on:click|stopPropagation
 		role="dialog"
 		aria-modal="true"
 	>
 		<div class="flex justify-between items-center mb-6">
 			<div class="flex items-center gap-3">
-				<div class="p-2 bg-green-100 rounded-lg">
-					<Icon name="sprout" size={24} class="text-green-600" />
+				<div class="p-2 bg-green-100 dark:bg-green-900/30 rounded-lg">
+					<Icon name="sprout" size={24} class="text-green-600 dark:text-green-400" />
 				</div>
 				<h2 class="text-3xl font-bold gradient-text">Plant New Skill</h2>
 			</div>
 			<button
 				on:click={handleClose}
-				class="text-gray-400 hover:text-gray-600 transition-colors hover:bg-gray-100 rounded-full w-10 h-10 flex items-center justify-center"
+				class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full w-10 h-10 flex items-center justify-center"
 				aria-label="Close"
 			>
 				<Icon name="x" size={24} />
@@ -193,13 +193,13 @@
 
 		<form on:submit|preventDefault={handleSubmit} class="space-y-5">
 			<!-- Mode Toggle -->
-			<div class="flex gap-2 p-1 bg-gray-100 rounded-xl">
+			<div class="flex gap-2 p-1 bg-gray-100 dark:bg-gray-900 rounded-xl transition-colors">
 				<button
 					type="button"
 					on:click={toggleMode}
 					class="flex-1 px-4 py-2 rounded-lg font-medium transition-all {useAI
 						? 'bg-blue-500 text-white shadow-md'
-						: 'text-gray-600 hover:bg-gray-200'}"
+						: 'text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-800'}"
 				>
 					<Icon name="sparkles" size={16} class="inline mr-2" />
 					AI Generate
@@ -209,7 +209,7 @@
 					on:click={toggleMode}
 					class="flex-1 px-4 py-2 rounded-lg font-medium transition-all {!useAI
 						? 'bg-blue-500 text-white shadow-md'
-						: 'text-gray-600 hover:bg-gray-200'}"
+						: 'text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-800'}"
 				>
 					<Icon name="pen-tool" size={16} class="inline mr-2" />
 					Manual
@@ -218,7 +218,7 @@
 
 			<!-- Skill Name -->
 			<div>
-				<label for="skillName" class="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2"
+				<label for="skillName" class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2 flex items-center gap-2"
 					><Icon name="target" size={16} />
 					Skill Name</label
 				>
@@ -227,14 +227,14 @@
 					id="skillName"
 					bind:value={skillName}
 					required
-					class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+					class="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder-gray-400 dark:placeholder-gray-600"
 					placeholder="e.g., React Development, Python, JavaScript"
 				/>
 			</div>
 
 			<!-- Target Hours -->
 			<div>
-				<label for="targetHours" class="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2"
+				<label for="targetHours" class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2 flex items-center gap-2"
 					><Icon name="clock" size={16} />
 					Target Hours</label
 				>
@@ -244,9 +244,9 @@
 					bind:value={targetHours}
 					min="1"
 					required
-					class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+					class="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
 				/>
-				<p class="text-xs text-gray-500 mt-1">How many hours do you want to study this skill?</p>
+				<p class="text-xs text-gray-500 dark:text-gray-400 mt-1">How many hours do you want to study this skill?</p>
 			</div>
 
 			<!-- AI Generation Section -->
@@ -268,8 +268,8 @@
 					</button>
 
 					{#if generatedMilestones.length > 0}
-						<div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-4">
-							<p class="text-sm font-semibold text-blue-800 mb-3 flex items-center gap-2">
+						<div class="bg-blue-50 dark:bg-blue-900/20 border-2 border-blue-200 dark:border-blue-800/30 rounded-xl p-4">
+							<p class="text-sm font-semibold text-blue-800 dark:text-blue-300 mb-3 flex items-center gap-2">
 								<Icon name="check-circle" size={16} />
 								Study Plan Generated! Review and edit below:
 							</p>
@@ -292,7 +292,7 @@
 			{#if !useAI}
 				<div class="space-y-4">
 					<div class="flex justify-between items-center">
-						<h3 class="text-lg font-semibold text-gray-800">Milestones & Topics</h3>
+						<h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200">Milestones & Topics</h3>
 						<button type="button" on:click={addMilestone} class="btn-secondary text-sm">
 							<Icon name="plus" size={16} class="inline mr-1" />
 							Add Milestone
@@ -300,7 +300,7 @@
 					</div>
 
 					{#if customMilestones.length === 0}
-						<p class="text-sm text-gray-500 text-center py-4">
+						<p class="text-sm text-gray-500 dark:text-gray-400 text-center py-4">
 							Click "Add Milestone" to create your first milestone
 						</p>
 					{/if}
@@ -309,21 +309,21 @@
 
 			<!-- Milestone Editor (for both AI and Manual) -->
 			{#if showMilestoneEditor || (!useAI && customMilestones.length > 0)}
-				<div class="space-y-4 max-h-96 overflow-y-auto border-2 border-gray-200 rounded-xl p-4">
+				<div class="space-y-4 max-h-96 overflow-y-auto border-2 border-gray-200 dark:border-gray-700 rounded-xl p-4">
 					{#each customMilestones as milestone, index (milestone.id)}
-						<div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+						<div class="bg-gray-50 dark:bg-gray-900/50 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
 							{#if editingMilestoneIndex === index}
 								<!-- Edit Mode -->
 								<div class="space-y-3">
 									<input
 										type="text"
 										bind:value={editingMilestoneName}
-										class="w-full px-3 py-2 border-2 border-blue-300 rounded-lg font-semibold"
+										class="w-full px-3 py-2 border-2 border-blue-300 dark:border-blue-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 rounded-lg font-semibold"
 										placeholder="Milestone name"
 									/>
 									<div class="space-y-2">
 										<div class="flex justify-between items-center">
-											<span class="text-sm font-medium text-gray-700">Topics:</span>
+											<span class="text-sm font-medium text-gray-700 dark:text-gray-300">Topics:</span>
 											<button
 												type="button"
 												on:click={addTopic}
@@ -337,13 +337,13 @@
 												<input
 													type="text"
 													bind:value={editingTopics[tIndex]}
-													class="flex-1 px-3 py-2 border border-gray-300 rounded-lg text-sm"
+													class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 rounded-lg text-sm"
 													placeholder="Topic name"
 												/>
 												<button
 													type="button"
 													on:click={() => removeTopic(tIndex)}
-													class="text-red-500 hover:text-red-700 px-2"
+													class="text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 px-2"
 												>
 													<Icon name="x" size={16} />
 												</button>
@@ -371,25 +371,25 @@
 								<!-- View Mode -->
 								<div class="space-y-2">
 									<div class="flex justify-between items-center">
-										<h4 class="font-semibold text-gray-800">{milestone.name}</h4>
+										<h4 class="font-semibold text-gray-800 dark:text-gray-200">{milestone.name}</h4>
 										<div class="flex gap-2">
 											<button
 												type="button"
 												on:click={() => startEditMilestone(index)}
-												class="text-blue-600 hover:text-blue-800"
+												class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300"
 											>
 												<Icon name="edit" size={16} />
 											</button>
 											<button
 												type="button"
 												on:click={() => deleteMilestone(index)}
-												class="text-red-600 hover:text-red-800"
+												class="text-red-600 dark:text-red-400 hover:text-red-800 dark:hover:text-red-300"
 											>
 												<Icon name="trash-2" size={16} />
 											</button>
 										</div>
 									</div>
-									<ul class="list-disc list-inside text-sm text-gray-600 space-y-1 ml-2">
+									<ul class="list-disc list-inside text-sm text-gray-600 dark:text-gray-400 space-y-1 ml-2">
 										{#each milestone.topics as topic}
 											<li>{topic.name}</li>
 										{/each}
@@ -402,7 +402,7 @@
 			{/if}
 
 			{#if error}
-				<div class="bg-red-50 border-2 border-red-200 text-red-700 px-4 py-3 rounded-xl animate-fade-in flex items-center gap-2">
+				<div class="bg-red-50 dark:bg-red-900/20 border-2 border-red-200 dark:border-red-800/30 text-red-700 dark:text-red-400 px-4 py-3 rounded-xl animate-fade-in flex items-center gap-2">
 					<Icon name="alert-circle" size={20} class="flex-shrink-0" />
 					<p class="font-medium">{error}</p>
 				</div>

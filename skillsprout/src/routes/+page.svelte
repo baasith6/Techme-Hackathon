@@ -21,11 +21,23 @@
 	let editingGoal: Goal | null = null;
 	let milestoneNotification: { name: string } | null = null;
 	let previousTreeStates: Map<string, TreeState> = new Map();
+	let isDarkMode = false;
 
 	$: isAuthenticated = $authStore !== null;
 	$: currentUser = $authStore;
 
 	onMount(() => {
+		// Check system preference or local storage
+		if (typeof window !== 'undefined') {
+			const savedMode = localStorage.getItem('darkMode');
+			if (savedMode) {
+				isDarkMode = savedMode === 'true';
+			} else {
+				isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
+			}
+			applyDarkMode();
+		}
+
 		if ($authStore) {
 			loadData();
 		} else {
@@ -151,14 +163,46 @@
 		showEditModal = false;
 		editingGoal = null;
 	}
+
+	function toggleDarkMode() {
+		isDarkMode = !isDarkMode;
+		applyDarkMode();
+		if (typeof window !== 'undefined') {
+			localStorage.setItem('darkMode', isDarkMode.toString());
+		}
+	}
+
+	function applyDarkMode() {
+		if (typeof document !== 'undefined') {
+			if (isDarkMode) {
+				document.documentElement.classList.add('dark');
+			} else {
+				document.documentElement.classList.remove('dark');
+			}
+		}
+	}
 </script>
 
 {#if !isAuthenticated}
 	<!-- Login Screen -->
 	<main
-		class="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 flex items-center justify-center p-4"
+		class="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center p-4 transition-colors duration-300"
 	>
-		<div class="bg-white/90 backdrop-blur-lg rounded-2xl shadow-2xl p-8 max-w-md w-full animate-scale-in border border-white/20">
+		<div class="absolute top-4 right-4">
+			<button
+				on:click={toggleDarkMode}
+				class="p-2 rounded-full bg-white/20 dark:bg-gray-800/50 backdrop-blur-sm text-gray-800 dark:text-gray-200 hover:bg-white/40 dark:hover:bg-gray-700 transition-colors shadow-sm"
+				aria-label="Toggle dark mode"
+			>
+				{#if isDarkMode}
+					<Icon name="sun" size={20} />
+				{:else}
+					<Icon name="moon" size={20} />
+				{/if}
+			</button>
+		</div>
+
+		<div class="bg-white/90 dark:bg-gray-800/90 backdrop-blur-lg rounded-2xl shadow-2xl p-8 max-w-md w-full animate-scale-in border border-white/20 dark:border-gray-700 transition-colors duration-300">
 			<div class="text-center mb-6">
 				<div class="flex justify-center mb-4">
 					<div class="p-4 bg-green-100 rounded-full">
@@ -166,7 +210,7 @@
 					</div>
 				</div>
 				<h1 class="text-5xl font-bold gradient-text mb-2">SkillSprout</h1>
-				<p class="text-gray-600 flex items-center justify-center gap-2">
+				<p class="text-gray-600 dark:text-gray-300 flex items-center justify-center gap-2">
 					<Icon name="sprout" size={20} />
 					Grow your skills, one session at a time
 				</p>
@@ -178,19 +222,30 @@
 	</main>
 {:else}
 	<!-- Main App -->
-	<main class="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 p-6 md:p-8">
+	<main class="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 p-6 md:p-8 transition-colors duration-300">
 		<!-- Header with Logout -->
 		<header
 			class="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 animate-fade-in"
 		>
 			<div>
 				<h1 class="text-5xl font-bold gradient-text mb-2">SkillSprout</h1>
-				<p class="text-gray-600 text-lg">Grow your skills, one session at a time</p>
+				<p class="text-gray-600 dark:text-gray-300 text-lg">Grow your skills, one session at a time</p>
 			</div>
 			<div class="flex items-center gap-4">
-				<div class="px-4 py-2 bg-white/80 backdrop-blur-sm rounded-lg shadow-md flex items-center gap-2">
-					<Icon name="user" size={16} class="text-gray-600" />
-					<span class="text-sm text-gray-700 font-medium">{currentUser?.email}</span>
+				<button
+					on:click={toggleDarkMode}
+					class="p-2 rounded-full bg-white/50 dark:bg-gray-800/80 backdrop-blur-sm text-gray-800 dark:text-gray-200 hover:bg-white/80 dark:hover:bg-gray-700 transition-colors shadow-sm"
+					aria-label="Toggle dark mode"
+				>
+					{#if isDarkMode}
+						<Icon name="sun" size={20} />
+					{:else}
+						<Icon name="moon" size={20} />
+					{/if}
+				</button>
+				<div class="px-4 py-2 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-lg shadow-md flex items-center gap-2 transition-colors duration-300 border border-transparent dark:border-gray-700">
+					<Icon name="user" size={16} class="text-gray-600 dark:text-gray-400" />
+					<span class="text-sm text-gray-700 dark:text-gray-200 font-medium">{currentUser?.email}</span>
 				</div>
 				<button on:click={handleLogout} class="btn-danger flex items-center gap-2">
 					<Icon name="log-out" size={16} />
@@ -223,19 +278,43 @@
 			</div>
 		{:else}
 			<!-- Empty State -->
-			<div class="text-center py-20 animate-fade-in">
+			<div class="text-center py-16 animate-fade-in max-w-2xl mx-auto">
 				<div class="flex justify-center mb-6">
-					<div class="p-6 bg-green-100 rounded-full animate-bounce-slow">
-						<Icon name="sprout" size={64} class="text-green-600" />
+					<div class="p-6 bg-green-100 dark:bg-green-900/40 rounded-full animate-bounce-slow shadow-lg">
+						<Icon name="sprout" size={64} class="text-green-600 dark:text-green-400" />
 					</div>
 				</div>
-				<p class="text-gray-500 text-xl mb-2 font-medium">No skills planted yet</p>
-				<p class="text-gray-400 text-sm mb-6">Start your learning journey by planting your first skill seed!</p>
+				<h2 class="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-4">Ready to grow?</h2>
+				<div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl p-8 shadow-xl border border-white/50 dark:border-gray-700 mb-8 text-left transition-colors duration-300">
+					<ol class="space-y-6">
+						<li class="flex items-start gap-4">
+							<div class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">1</div>
+							<div>
+								<p class="font-semibold text-gray-800 dark:text-gray-200 text-lg">Plant a Skill Seed</p>
+								<p class="text-gray-600 dark:text-gray-400 text-sm mt-1">Create a new learning goal and define your target hours. You can even use AI to generate a structured study plan with milestones.</p>
+							</div>
+						</li>
+						<li class="flex items-start gap-4">
+							<div class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">2</div>
+							<div>
+								<p class="font-semibold text-gray-800 dark:text-gray-200 text-lg">Log Study Sessions</p>
+								<p class="text-gray-600 dark:text-gray-400 text-sm mt-1">Whenever you spend time learning, log your session. Every minute counts towards your progress!</p>
+							</div>
+						</li>
+						<li class="flex items-start gap-4">
+							<div class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">3</div>
+							<div>
+								<p class="font-semibold text-gray-800 dark:text-gray-200 text-lg">Watch Your Tree Grow</p>
+								<p class="text-gray-600 dark:text-gray-400 text-sm mt-1">As you log more time and complete topics, your seed will sprout, grow branches, and eventually flourish into a beautiful tree.</p>
+							</div>
+						</li>
+					</ol>
+				</div>
 				<button
 					on:click={() => (showPlantModal = true)}
-					class="btn-primary text-lg px-8 py-4 flex items-center gap-2 mx-auto"
+					class="btn-primary text-lg px-8 py-4 flex items-center gap-2 mx-auto shadow-xl"
 				>
-					<Icon name="sprout" size={20} />
+					<Icon name="sprout" size={24} />
 					<span>Plant Your First Skill Seed</span>
 				</button>
 			</div>

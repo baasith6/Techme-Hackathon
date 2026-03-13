@@ -68,22 +68,23 @@
 </script>
 
 <div
-	class="skill-tree-card bg-gradient-to-br from-white via-green-50/30 to-blue-50/30 rounded-2xl shadow-xl p-6 hover:shadow-2xl transition-all duration-300 transform hover:scale-105 border border-gray-100/50 backdrop-blur-sm animate-fade-in"
+	class="skill-tree-card bg-gradient-to-br from-white via-green-50/30 to-blue-50/30 dark:from-gray-800 dark:via-gray-800/80 dark:to-gray-800/50 rounded-2xl shadow-xl p-6 hover:shadow-2xl transition-all duration-300 transform hover:scale-105 border border-gray-100/50 dark:border-gray-700 backdrop-blur-sm animate-fade-in"
 	style="animation-delay: {Math.random() * 0.2}s"
 >
 	<!-- Skill Name with Icon and Edit Button -->
 	<div class="flex items-center justify-between mb-4">
 		<div class="flex items-center gap-3">
-			<div class="p-2 bg-green-100 rounded-lg">
-				<Icon name="target" size={24} class="text-green-600" />
+			<div class="p-2 bg-green-100 dark:bg-green-900/30 rounded-lg">
+				<Icon name="target" size={24} class="text-green-600 dark:text-green-400" />
 			</div>
-			<h3 class="text-xl font-bold text-gray-800">{goal.name}</h3>
+			<h3 class="text-xl font-bold text-gray-800 dark:text-gray-100">{goal.name}</h3>
 		</div>
 		{#if goal.useCustomMilestones && goal.milestones}
 			<button
 				on:click={handleEdit}
-				class="text-blue-600 hover:text-blue-800 p-2 hover:bg-blue-50 rounded-lg transition-colors"
+				class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 p-2 hover:bg-blue-50 dark:hover:bg-gray-700 rounded-lg transition-colors"
 				title="Edit Milestones"
+				aria-label="Edit Milestones"
 			>
 				<Icon name="edit" size={18} />
 			</button>
@@ -306,13 +307,13 @@
 	<!-- Progress Info -->
 	<div class="progress-info space-y-3">
 		<div class="flex justify-between items-center mb-2">
-			<span class="text-sm font-medium text-gray-700 flex items-center gap-1">
+			<span class="text-sm font-medium text-gray-700 dark:text-gray-300 flex items-center gap-1">
 				<Icon name="trending-up" size={16} />
 				Progress
 			</span>
 			<span class="text-lg font-bold gradient-text">{treeState.progressPercentage}%</span>
 		</div>
-		<div class="progress-bar bg-gray-200 rounded-full h-3 mb-2 overflow-hidden shadow-inner">
+		<div class="progress-bar bg-gray-200 dark:bg-gray-700 rounded-full h-3 mb-2 overflow-hidden shadow-inner">
 			<div
 				class="progress-fill bg-gradient-to-r from-green-400 via-green-500 to-green-600 h-3 rounded-full transition-all duration-500 ease-out shadow-md"
 				style="width: {treeState.progressPercentage}%"
@@ -324,28 +325,28 @@
 				{@const totalMilestones = goal.milestones.length}
 				{@const hoursPerMilestone = goal.targetHours / totalMilestones}
 				{@const completedHours = completedMilestones * hoursPerMilestone}
-				<p class="text-gray-600 font-medium">
+				<p class="text-gray-600 dark:text-gray-400 font-medium">
 					{completedHours.toFixed(1)}h / {goal.targetHours.toFixed(1)}h
-					<span class="text-gray-400 ml-1">
+					<span class="text-gray-400 dark:text-gray-500 ml-1">
 						({completedMilestones}/{totalMilestones} milestones)
 					</span>
 				</p>
 			{:else}
-				<p class="text-gray-600 font-medium">
+				<p class="text-gray-600 dark:text-gray-400 font-medium">
 					{treeState.totalHours.toFixed(1)}h / {goal.targetHours}h
 				</p>
 			{/if}
 			{#if treeState.isComplete}
-				<span class="px-2 py-1 bg-green-100 text-green-700 rounded-full font-semibold flex items-center gap-1">
+				<span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-full font-semibold flex items-center gap-1">
 					<Icon name="award" size={12} />
 					Complete!
 				</span>
 			{/if}
 		</div>
 		<div
-			class="milestone-badge px-4 py-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200"
+			class="milestone-badge px-4 py-2 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-lg border border-green-200 dark:border-green-800/30"
 		>
-			<p class="text-sm font-semibold text-green-700 flex items-center gap-2">
+			<p class="text-sm font-semibold text-green-700 dark:text-green-400 flex items-center gap-2">
 				<Icon name="award" size={16} />
 				{treeState.currentMilestone}
 			</p>
@@ -354,17 +355,17 @@
 				{@const totalMilestones = goal.milestones.length}
 				{@const hoursPerMilestone = goal.targetHours / totalMilestones}
 				{#if !treeState.isComplete}
-					<p class="text-xs text-gray-500 mt-1">
+					<p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
 						{completedMilestones}/{totalMilestones} milestones completed
-						<span class="text-gray-400"> • {hoursPerMilestone.toFixed(1)}h per milestone</span>
+						<span class="text-gray-400 dark:text-gray-500"> • {hoursPerMilestone.toFixed(1)}h per milestone</span>
 					</p>
 				{:else}
-					<p class="text-xs text-green-600 mt-1 font-medium">
+					<p class="text-xs text-green-600 dark:text-green-400 mt-1 font-medium">
 						All {totalMilestones} milestones completed! 🎉
 					</p>
 				{/if}
 			{:else if !treeState.isComplete}
-				<p class="text-xs text-gray-500 mt-1">
+				<p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
 					Next: {treeState.nextMilestone} ({Math.ceil(treeState.minutesToNextMilestone / 60)}h away)
 				</p>
 			{/if}
@@ -372,10 +373,12 @@
 
 		<!-- Milestones & Topics Section (for custom milestones) -->
 		{#if goal.useCustomMilestones && goal.milestones && goal.milestones.length > 0}
-			<div class="mt-4 pt-4 border-t border-gray-200">
+			<div class="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
 				<button
 					on:click={toggleMilestones}
-					class="w-full flex items-center justify-between text-sm font-semibold text-gray-700 hover:text-gray-900 transition-colors"
+					class="w-full flex items-center justify-between text-sm font-semibold text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
+					aria-label="Toggle Milestones"
+					aria-expanded={showMilestones}
 				>
 					<span class="flex items-center gap-2">
 						<Icon name="list" size={16} />
@@ -395,13 +398,15 @@
 							{@const totalTopics = milestone.topics.length}
 							{@const isExpanded = expandedMilestoneId === milestone.id}
 							<div
-								class="border border-gray-200 rounded-lg overflow-hidden {milestone.completed
-									? 'bg-green-50 border-green-300'
-									: 'bg-white'}"
+								class="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden transition-colors {milestone.completed
+									? 'bg-green-50 dark:bg-green-900/20 border-green-300 dark:border-green-800/30'
+									: 'bg-white dark:bg-gray-800'}"
 							>
 								<button
 									on:click={() => toggleMilestone(milestone.id)}
-									class="w-full px-3 py-2 flex items-center justify-between text-left hover:bg-gray-50 transition-colors"
+									class="w-full px-3 py-2 flex items-center justify-between text-left hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+									aria-label="Toggle Topics for {milestone.name}"
+									aria-expanded={isExpanded}
 								>
 									<div class="flex items-center gap-2 flex-1">
 										<input
@@ -409,42 +414,43 @@
 											checked={milestone.completed}
 											class="w-4 h-4 text-green-600 rounded"
 											disabled
+											aria-label="{milestone.name} completed"
 										/>
 										<span class="font-medium text-sm {milestone.completed
-											? 'text-green-700 line-through'
-											: 'text-gray-800'}">
+											? 'text-green-700 dark:text-green-500 line-through'
+											: 'text-gray-800 dark:text-gray-200'}">
 											{milestone.name}
 										</span>
-										<span class="text-xs text-gray-500">
+										<span class="text-xs text-gray-500 dark:text-gray-400">
 											({completedTopics}/{totalTopics})
 										</span>
 									</div>
 									<Icon
 										name={isExpanded ? 'chevron-up' : 'chevron-down'}
 										size={14}
-										class="text-gray-400"
+										class="text-gray-400 dark:text-gray-500"
 									/>
 								</button>
 
 								{#if isExpanded}
-									<div class="px-3 pb-3 space-y-2 border-t border-gray-200 pt-2">
+									<div class="px-3 pb-3 space-y-2 border-t border-gray-200 dark:border-gray-700 pt-2">
 										{#each milestone.topics as topic (topic.id)}
 											<label
-												class="flex items-center gap-2 text-sm cursor-pointer hover:bg-gray-50 p-2 rounded {topic.completed
-													? 'text-gray-500'
-													: 'text-gray-700'}"
+												class="flex items-center gap-2 text-sm cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/50 p-2 rounded transition-colors {topic.completed
+													? 'text-gray-500 dark:text-gray-500'
+													: 'text-gray-700 dark:text-gray-300'}"
 											>
 												<input
 													type="checkbox"
 													checked={topic.completed}
 													on:change={() => toggleTopic(milestone.id, topic.id)}
-													class="w-4 h-4 text-green-600 rounded focus:ring-green-500"
+													class="w-4 h-4 text-green-600 dark:text-green-500 rounded focus:ring-green-500 dark:focus:ring-green-400 dark:bg-gray-700 dark:border-gray-600"
 												/>
 												<span class={topic.completed ? 'line-through' : ''}>
 													{topic.name}
 												</span>
 												{#if topic.completed && topic.completedAt}
-													<span class="text-xs text-gray-400 ml-auto">
+													<span class="text-xs text-gray-400 dark:text-gray-500 ml-auto">
 														{new Date(topic.completedAt).toLocaleDateString()}
 													</span>
 												{/if}
